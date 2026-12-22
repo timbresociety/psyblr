@@ -136,6 +136,19 @@ curl -X POST http://127.0.0.1:8787/api/rooms \
 
 Use the returned `roomCode`, `playerId`, and `sessionToken` to join the room and then connect a WebSocket client.
 
+## Hosting (since December 2026)
+
+Vercel no longer serves this project. Both parts run on Cloudflare's free plan:
+
+- **Web app:** Cloudflare Pages project `psyblr`, at https://psyblr.pages.dev. It is built with
+  `VITE_API_BASE_URL=https://psyblr.psyblr.workers.dev npm run build` and serves `apps/web/dist`.
+- **Room server:** Worker `psyblr` with the `PsyblrRoom` Durable Object, at https://psyblr.psyblr.workers.dev.
+  It is deployed with `npx wrangler deploy --config wrangler.toml`.
+
+A deploy poller on the build machine deploys both whenever `main` moves. To deploy by hand, run the two commands above,
+then `npx wrangler pages deploy apps/web/dist --project-name psyblr --branch main`. Add any new frontend origin to
+`CORS_ALLOWED_ORIGINS` in both `wrangler.toml` files. The Vercel sections below are kept for reference.
+
 ## Cloudflare deployment for `apps/server`
 
 The Psyblr backend must be deployed to Cloudflare Workers before the Vercel frontend can create or join live rooms.
