@@ -1,9 +1,9 @@
-name = "psyblr-server"
+name = "psyblr"
 main = "src/index.ts"
 compatibility_date = "2026-05-18"
 
 [vars]
-CORS_ALLOWED_ORIGINS = "https://psyblr.vercel.app,https://psyblr-git-main-timbresocietys-projects.vercel.app"
+CORS_ALLOWED_ORIGINS = "https://psyblr.pages.dev,https://psyblr.vercel.app,https://psyblr-git-main-timbresocietys-projects.vercel.app"
 
 [[durable_objects.bindings]]
 name = "PSYBLR_ROOM"
